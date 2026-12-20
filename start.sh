@@ -9,6 +9,8 @@ INSTALL_DIR="$PWD/server-files"
 "$STEAMCMD" +force_install_dir "$INSTALL_DIR" +login anonymous +app_update 258550 validate +quit
 
 cd "$INSTALL_DIR"
+# Carbon needs its environment loaded before RustDedicated starts.
+source carbon/tools/environment.sh
 exec ./RustDedicated -batchmode \
   +server.port 28015 \
   +server.queryport 28016 \
