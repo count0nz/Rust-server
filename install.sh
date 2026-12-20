@@ -19,6 +19,12 @@ echo "Downloading/updating the Rust server (this is several GB)..."
 "$HOME/steamcmd/steamcmd.sh" +force_install_dir "$PWD/server-files" \
   +login anonymous +app_update 258550 validate +quit
 
+echo "Installing Carbon (plugin framework)..."
+curl -fsSL https://github.com/CarbonCommunity/Carbon/releases/latest/download/Carbon.Linux.Release.tar.gz \
+  | tar -xz -C server-files
+mkdir -p server-files/carbon/plugins
+cp -n plugins/*.cs server-files/carbon/plugins/ 2>/dev/null || true
+
 mkdir -p server-files/server/rust-server/cfg
 cp server.cfg server-files/server/rust-server/cfg/server.cfg
 
