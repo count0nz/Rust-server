@@ -5,12 +5,13 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=%h/Rust-server
-EnvironmentFile=%h/.config/rust-server.env
-ExecStart=%h/Rust-server/start.sh
+User=phillip
+WorkingDirectory=/opt/Rust-server
+EnvironmentFile=/etc/rust-server.env
+ExecStart=/opt/Rust-server/start.sh
 Restart=on-failure
 RestartSec=10
 TimeoutStopSec=60
 
 [Install]
-WantedBy=default.target
+WantedBy=multi-user.target

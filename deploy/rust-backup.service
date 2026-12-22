@@ -3,5 +3,6 @@ Description=Back up the Rust server save
 
 [Service]
 Type=oneshot
-WorkingDirectory=%h/Rust-server
+User=phillip
+WorkingDirectory=/opt/Rust-server
 ExecStart=/bin/sh -c 'mkdir -p backups && tar -czf backups/rust-$(date +%%Y%%m%%d-%%H%%M%%S).tar.gz server-files/server && find backups -name "rust-*.tar.gz" -mtime +7 -delete'
