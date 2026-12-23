@@ -20,19 +20,27 @@ House rules:
 - See `plugins/PLUGINS.md` for a list of recommended plugins.
 
 ## Run with systemd (from /opt)
-The server lives in `/opt/Rust-server` and runs as a system service:
+The server lives in `/opt/Rust-server` and runs as a system service.
+It is manual-start only — it does not start at boot. Only the backup timer is enabled.
+
+The systemd units use `User=phillip`; the `sed` line below swaps that for
+your own username, so this works on any machine, not just Phillip's:
 
 ```
 sudo mkdir -p /opt/Rust-server
 sudo cp -a . /opt/Rust-server/
-sudo chown -R phillip:phillip /opt/Rust-server
+sudo chown -R "$USER:$USER" /opt/Rust-server
 echo 'RCON_PASSWORD=change-me' | sudo tee /etc/rust-server.env
 sudo chmod 600 /etc/rust-server.env
-sudo cp deploy/rust-server.service deploy/rust-backup.service deploy/rust-backup.timer /etc/systemd/system/
+sed -i "s/^User=phillip/User=$USER/" /opt/Rust-server/deploy/rust-server.service /opt/Rust-server/deploy/rust-backup.service
+sudo cp /opt/Rust-server/deploy/rust-server.service /opt/Rust-server/deploy/rust-backup.service /opt/Rust-server/deploy/rust-backup.timer /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now rust-server.service rust-backup.timer
+sudo systemctl enable --now rust-backup.timer
+sudo systemctl start rust-server.service
 ```
 
+Start and stop it by hand with `sudo systemctl start rust-server` and
+`sudo systemctl stop rust-server`.
 Check it with `systemctl status rust-server` and `journalctl -u rust-server -f`.
 Set a real `RCON_PASSWORD` in `/etc/rust-server.env` — never commit it.
 
